@@ -68,7 +68,7 @@ export function calculateCRSalaried(grossMonthlyCRC) {
     const ccssTotal = Math.round((sem + ivm + lpt) * 100) / 100;
 
     // Taxable income = gross minus CCSS
-    const taxableIncome = Math.max(0, gross - ccssTotal);
+    const taxableIncome = Math.max(0, gross);
 
     // Apply monthly income tax brackets
     const { breakdown, totalTax } = applyProgressiveBrackets(taxableIncome, CR_MONTHLY_BRACKETS);
