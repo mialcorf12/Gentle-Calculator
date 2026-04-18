@@ -1,0 +1,50 @@
+<template>
+    <div class="slds-card slds-card__body_inner bracket-table-wrapper">
+        <h3 class="slds-text-heading_small slds-m-bottom_small bracket-title">{title}</h3>
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped bracket-table">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Tramos de renta">Tramos de renta</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Tasa">Tasa</div>
+                    </th>
+                    <th class="slds-text-align_right" scope="col">
+                        <div class="slds-truncate" title="Base Imponible">Base Imponible</div>
+                    </th>
+                    <th class="slds-text-align_right" scope="col">
+                        <div class="slds-truncate" title="Impuesto">Impuesto</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={tableRows} for:item="row">
+                    <tr key={row.key} class="slds-hint-parent">
+                        <td data-label="Tramos de renta">
+                            <div class="slds-truncate" title={row.rangeLabel}>{row.rangeLabel}</div>
+                        </td>
+                        <td data-label="Tasa">
+                            <div class="slds-truncate">{row.rateLabel}</div>
+                        </td>
+                        <td class="slds-text-align_right" data-label="Base Imponible">
+                            <div class="slds-truncate">{row.taxableLabel}</div>
+                        </td>
+                        <td class="slds-text-align_right" data-label="Impuesto">
+                            <div class="slds-truncate">{row.amountLabel}</div>
+                        </td>
+                    </tr>
+                </template>
+                <!-- TOTAL row -->
+                <tr class="slds-is-selected total-row">
+                    <td colspan="3" data-label="Total">
+                        <strong>TOTAL</strong>
+                    </td>
+                    <td class="slds-text-align_right" data-label="Total Impuesto">
+                        <strong>{totalTax}</strong>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</template>

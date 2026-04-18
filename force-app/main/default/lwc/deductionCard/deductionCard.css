@@ -1,0 +1,28 @@
+.deduction-card {
+    border-radius: 0.5rem;
+    border: 1px solid #dddbda;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.2s ease;
+}
+
+.deduction-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.amount-crc {
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: #181818;
+}
+
+.amount-usd {
+    font-size: 0.875rem;
+    margin-top: 0.125rem;
+}
+
+.estimate-badge {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    vertical-align: middle;
+}

@@ -1,0 +1,197 @@
+<template>
+    <div class="calculator-wrapper">
+
+        <!-- =====================================================
+             INPUT FORM (always visible)
+             ===================================================== -->
+        <c-calculator-input-form oncalculate={handleCalculate}></c-calculator-input-form>
+
+        <!-- =====================================================
+             RESULTS SECTION (conditional — only after calculate)
+             ===================================================== -->
+        <template if:true={showResults}>
+            <div class="slds-m-top_large results-section">
+
+                <!-- ===== CR SALARIED ===== -->
+                <template if:true={isCRSalaried}>
+                    <div class="slds-card slds-card__body_inner scenario-header">
+                        <h2 class="slds-text-heading_medium">
+                            Costa Rica — Asalariado (Mensual)
+                        </h2>
+                    </div>
+
+                    <!-- Deduction Cards -->
+                    <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_small">
+                        <template for:each={crSalaryCards} for:item="card">
+                            <div key={card.key} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                                <c-deduction-card
+                                    label={card.label}
+                                    rate={card.rate}
+                                    icon-name={card.iconName}
+                                    amount-c-r-c={card.amountCRC}
+                                    amount-u-s-d={card.amountUSD}
+                                    is-estimate={card.isEstimate}
+                                ></c-deduction-card>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Tax Bracket Table (monthly) -->
+                    <div class="slds-m-top_medium">
+                        <c-tax-bracket-table
+                            brackets={taxBracketsForCR}
+                            currency="CRC"
+                            title={crBracketTitle}
+                        ></c-tax-bracket-table>
+                    </div>
+
+                    <!-- Summary -->
+                    <c-salary-summary
+                        net-salary-c-r-c={crSalarySummary.netSalaryCRC}
+                        net-salary-u-s-d={crSalarySummary.netSalaryUSD}
+                        gross-salary-c-r-c={crSalarySummary.grossSalaryCRC}
+                        total-deductions-c-r-c={crSalarySummary.totalDeductionsCRC}
+                        exchange-rate={exchangeRate}
+                    ></c-salary-summary>
+                </template>
+
+                <!-- ===== CR FREELANCE ===== -->
+                <template if:true={isCRFreelance}>
+                    <div class="slds-card slds-card__body_inner scenario-header">
+                        <h2 class="slds-text-heading_medium">
+                            Costa Rica — Trabajador Independiente (Anual)
+                        </h2>
+                    </div>
+
+                    <!-- Deduction Cards -->
+                    <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_small">
+                        <template for:each={crFreelanceCards} for:item="card">
+                            <div key={card.key} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                                <c-deduction-card
+                                    label={card.label}
+                                    rate={card.rate}
+                                    icon-name={card.iconName}
+                                    amount-c-r-c={card.amountCRC}
+                                    amount-u-s-d={card.amountUSD}
+                                    is-estimate={card.isEstimate}
+                                ></c-deduction-card>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Tax Bracket Table (annual) -->
+                    <div class="slds-m-top_medium">
+                        <c-tax-bracket-table
+                            brackets={taxBracketsForCR}
+                            currency="CRC"
+                            title={crBracketTitle}
+                        ></c-tax-bracket-table>
+                    </div>
+
+                    <!-- Summary -->
+                    <c-salary-summary
+                        net-salary-c-r-c={crFreelanceSummary.netSalaryCRC}
+                        net-salary-u-s-d={crFreelanceSummary.netSalaryUSD}
+                        gross-salary-c-r-c={crFreelanceSummary.grossSalaryCRC}
+                        total-deductions-c-r-c={crFreelanceSummary.totalDeductionsCRC}
+                        exchange-rate={exchangeRate}
+                    ></c-salary-summary>
+                </template>
+
+                <!-- ===== USA W-2 ===== -->
+                <template if:true={isUSAW2}>
+                    <div class="slds-card slds-card__body_inner scenario-header">
+                        <h2 class="slds-text-heading_medium">
+                            USA — Asalariado W-2 (Florida, Anual)
+                        </h2>
+                    </div>
+
+                    <!-- Deduction Cards -->
+                    <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_small">
+                        <template for:each={usaW2Cards} for:item="card">
+                            <div key={card.key} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                                <c-deduction-card
+                                    label={card.label}
+                                    rate={card.rate}
+                                    icon-name={card.iconName}
+                                    amount-c-r-c={card.amountCRC}
+                                    amount-u-s-d={card.amountUSD}
+                                    is-estimate={card.isEstimate}
+                                ></c-deduction-card>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Federal Tax Bracket Table -->
+                    <div class="slds-m-top_medium">
+                        <c-tax-bracket-table
+                            brackets={taxBracketsForUSAW2}
+                            currency="USD"
+                            title="Tramos Federales 2026 (Single)"
+                        ></c-tax-bracket-table>
+                    </div>
+
+                    <!-- Summary -->
+                    <c-salary-summary
+                        net-salary-c-r-c={usaW2Summary.netSalaryCRC}
+                        net-salary-u-s-d={usaW2Summary.netSalaryUSD}
+                        gross-salary-c-r-c={usaW2Summary.grossSalaryCRC}
+                        total-deductions-c-r-c={usaW2Summary.totalDeductionsCRC}
+                        exchange-rate={exchangeRate}
+                    ></c-salary-summary>
+                </template>
+
+                <!-- ===== USA 1099 ===== -->
+                <template if:true={isUSA1099}>
+                    <div class="slds-card slds-card__body_inner scenario-header">
+                        <h2 class="slds-text-heading_medium">
+                            USA — 1099 / LLC (Florida, Anual)
+                        </h2>
+                    </div>
+
+                    <!-- Deduction Cards -->
+                    <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_small">
+                        <template for:each={usa1099Cards} for:item="card">
+                            <div key={card.key} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_small">
+                                <c-deduction-card
+                                    label={card.label}
+                                    rate={card.rate}
+                                    icon-name={card.iconName}
+                                    amount-c-r-c={card.amountCRC}
+                                    amount-u-s-d={card.amountUSD}
+                                    is-estimate={card.isEstimate}
+                                ></c-deduction-card>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Federal Tax Bracket Table -->
+                    <div class="slds-m-top_medium">
+                        <c-tax-bracket-table
+                            brackets={taxBracketsForUSA1099}
+                            currency="USD"
+                            title="Tramos Federales 2026 (Single — 1099)"
+                        ></c-tax-bracket-table>
+                    </div>
+
+                    <!-- LLC / 1099 Disclaimer -->
+                    <div class="slds-m-top_small slds-notify slds-notify_alert disclaimer-note" role="note">
+                        <lightning-icon icon-name="utility:info" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                        {usa1099Note}
+                    </div>
+
+                    <!-- Summary -->
+                    <c-salary-summary
+                        net-salary-c-r-c={usa1099Summary.netSalaryCRC}
+                        net-salary-u-s-d={usa1099Summary.netSalaryUSD}
+                        gross-salary-c-r-c={usa1099Summary.grossSalaryCRC}
+                        total-deductions-c-r-c={usa1099Summary.totalDeductionsCRC}
+                        exchange-rate={exchangeRate}
+                    ></c-salary-summary>
+                </template>
+
+            </div>
+        </template>
+
+    </div>
+</template>

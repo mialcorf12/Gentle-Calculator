@@ -1,0 +1,32 @@
+<template>
+    <div class="slds-card deduction-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure slds-media__figure_fixed-width">
+                    <lightning-icon
+                        icon-name={iconName}
+                        size="small"
+                        alternative-text={label}
+                    ></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <span class="slds-truncate" title={label}>{label}</span>
+                        <template if:true={isEstimate}>
+                            <span class="slds-badge slds-badge_lightest estimate-badge">Estimado</span>
+                        </template>
+                    </h2>
+                    <p class="slds-text-body_small slds-text-color_weak">{rate}</p>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-grid slds-gutters slds-grid_vertical-align-center">
+                <div class="slds-col">
+                    <p class="slds-text-heading_small amount-crc">{formattedCRC}</p>
+                    <p class="slds-text-body_small slds-text-color_weak amount-usd">{formattedUSD}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

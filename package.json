@@ -1,0 +1,20 @@
+{
+  "name": "gentle-calculator",
+  "version": "1.0.0",
+  "description": "Salesforce LWC Salary Calculator for Costa Rica and USA",
+  "scripts": {
+    "test": "lwc-jest --coverage",
+    "test:watch": "lwc-jest --watch",
+    "lint": "eslint force-app/**/*.js"
+  },
+  "devDependencies": {
+    "@salesforce/eslint-config-lwc": "^3.5.2",
+    "@salesforce/sfdx-lwc-jest": "^3.1.0",
+    "@lwc/jest-transformer": "^3.0.0",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

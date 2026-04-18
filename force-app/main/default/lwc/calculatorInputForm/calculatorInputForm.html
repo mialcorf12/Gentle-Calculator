@@ -1,0 +1,106 @@
+<template>
+    <lightning-card title="Calculadora de Deducciones 2026" icon-name="utility:calculator">
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <!-- Country -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-combobox
+                        label="País"
+                        value={country}
+                        options={countryOptions}
+                        onchange={handleCountryChange}
+                        required
+                    ></lightning-combobox>
+                </div>
+
+                <!-- Position Type -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-combobox
+                        label="Tipo de empleo"
+                        value={positionType}
+                        options={positionTypeOptions}
+                        onchange={handlePositionTypeChange}
+                        required
+                    ></lightning-combobox>
+                </div>
+
+                <!-- Period -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-combobox
+                        label="Período"
+                        value={period}
+                        options={periodOptions}
+                        onchange={handlePeriodChange}
+                        required
+                    ></lightning-combobox>
+                </div>
+
+                <!-- Input Currency -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                    <lightning-combobox
+                        label="Moneda del ingreso"
+                        value={inputCurrency}
+                        options={currencyOptions}
+                        onchange={handleCurrencyChange}
+                        required
+                    ></lightning-combobox>
+                </div>
+
+                <!-- Gross Salary -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        type="number"
+                        label="Salario bruto"
+                        value={grossSalary}
+                        placeholder="Ej: 4,072,680"
+                        min="1"
+                        step="0.01"
+                        onchange={handleGrossSalaryChange}
+                        required
+                    ></lightning-input>
+                </div>
+
+                <!-- Exchange Rate (always visible — needed for dual-currency display) -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        type="number"
+                        label="Tipo de cambio referencial (actualizar según BCCR) — CRC por USD"
+                        value={exchangeRate}
+                        min="1"
+                        step="0.01"
+                        onchange={handleExchangeRateChange}
+                        required
+                    ></lightning-input>
+                </div>
+
+            </div>
+
+            <!-- Validation error -->
+            <template if:true={hasValidationError}>
+                <div class="slds-m-top_small">
+                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                        <span class="slds-assistive-text">error</span>
+                        <lightning-icon
+                            icon-name="utility:error"
+                            alternative-text="Error"
+                            size="x-small"
+                            class="slds-m-right_x-small"
+                        ></lightning-icon>
+                        {validationError}
+                    </div>
+                </div>
+            </template>
+
+            <!-- Calculate button -->
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    label="Calcular"
+                    variant="brand"
+                    icon-name="utility:apex"
+                    onclick={handleCalculate}
+                ></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

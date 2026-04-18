@@ -1,0 +1,39 @@
+.summary-grid {
+    margin-top: 1rem;
+}
+
+.summary-cell {
+    margin-bottom: 0.75rem;
+}
+
+.summary-card {
+    border-radius: 0.5rem;
+    border: 1px solid #dddbda;
+    height: 100%;
+    background: #f9f9f9;
+}
+
+.summary-card_net {
+    border: 2px solid #2e7d32;
+    background: #f1f8f1;
+}
+
+.amount-primary {
+    font-weight: 600;
+    color: #181818;
+}
+
+.amount-deduction {
+    font-weight: 600;
+    color: #ba0517;
+}
+
+.amount-net {
+    font-weight: 700;
+    color: #2e7d32;
+}
+
+.net-label {
+    color: #2e7d32;
+    font-weight: 600;
+}

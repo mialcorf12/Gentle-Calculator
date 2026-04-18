@@ -1,0 +1,22 @@
+.bracket-table-wrapper {
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    border: 1px solid #dddbda;
+}
+
+.bracket-title {
+    font-weight: 600;
+    color: #3e3e3c;
+    padding: 0.75rem 1rem 0;
+}
+
+.bracket-table {
+    width: 100%;
+    min-width: 420px;
+}
+
+.total-row td,
+.total-row th {
+    background-color: #f4f6f9;
+    border-top: 2px solid #dddbda;
+}
